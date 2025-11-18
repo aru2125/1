@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Diary</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Kindness Diary</div>
+  <nav>
+    <a href="home.html">Home</a>
+    <a href="diary.html?user=nahi" id="navNahi">Nahi</a>
+    <a href="diary.html?user=aru" id="navAru">Aru</a>
+  </nav>
+</header>
+
+<main class="container diary-container">
+  <aside class="sidebar">
+    <h3 id="ownerTitle">Diary</h3>
+    <button id="newEntry" class="btn small">New Entry</button>
+    <button id="readBook" class="btn small muted">Read Here (Book)</button>
+    <div id="entriesList" class="entries"></div>
+  </aside>
+
+  <section class="card editor">
+    <h2 id="entryTitle">Write something</h2>
+    <label>Author:
+      <select id="authorSelect">
+        <option value="nahi">Nahi</option>
+        <option value="aru">Aru</option>
+      </select>
+    </label>
+    <label>Title: <input id="titleInput" /></label>
+    <label>Content: <textarea id="contentInput"></textarea></label>
+    <div class="actions">
+      <button id="saveEntry" class="btn">Save Entry</button>
+      <button id="deleteEntry" class="btn muted">Delete</button>
+    </div>
+  </section>
+</main>
+
+<!-- book modal -->
+<div id="bookModal" class="modal hidden">
+  <div class="book">
+    <button id="closeBook" class="btn small">Close</button>
+    <div id="bookPages" class="book-pages"></div>
+  </div>
+</div>
+
+<script src="diary.js"></script>
+</body>
+</html>

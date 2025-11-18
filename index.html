@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kindness Diary</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<div class="lock-screen">
+  <div class="lock-card">
+    <h1>crazy and certified crazy </h1>
+    <p>Enter the access code to continue</p>
+    <input id="codeInput" placeholder="Enter code" />
+    <div class="actions">
+      <button id="enterBtn" class="btn">Enter</button>
+    </div>
+    <p class="hint">Tip: it's a favourite word.</p>
+  </div>
+</div>
+
+<script>
+const enterBtn = document.getElementById('enterBtn');
+enterBtn.addEventListener('click', ()=>{
+  const v = document.getElementById('codeInput').value.trim().toLowerCase();
+  if(v === 'kindness'){
+    window.location = 'home.html';
+  } else {
+    alert('Wrong code. Try again.');
+  }
+});
+demoBtn.addEventListener('click', ()=> window.location='home.html?demo=1');
+</script>
+</body>
+</html>

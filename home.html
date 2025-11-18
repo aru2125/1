@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Kindness Diary — Home</title>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Kindness Diary</div>
+  <nav>
+    <button id="nahiBtn" class="btn small">Nahi</button>
+    <button id="aruBtn" class="btn small">Aru</button>
+    <button id="readBtn" class="btn small active">Read</button>
+    <button id="openGalleryBtn" class="btn small">Upload Image</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section class="card gallery-card">
+    <h2>Memories Gallery</h2>
+    <div class="gallery-controls">
+      <button id="prevGallery" class="btn small muted">Prev</button>
+      <button id="nextGallery" class="btn small">Next</button>
+    </div>
+    <p>Upload images as memories. Visible to both.</p>
+    <!-- hidden input; opened by the Upload Image button in the header -->
+    <input id="imgUpload" type="file" accept="image/*" multiple style="display:none" />
+    <div id="gallery" class="gallery"></div>
+  </section>
+
+  <section class="card messages-card">
+    <h2>Messages</h2>
+    <p>Send a short message to each other.</p>
+    <label>From:
+      <select id="fromSelect">
+        <option value="nahi">Nahi</option>
+        <option value="aru">Aru</option>
+      </select>
+    </label>
+    <label>To:
+      <select id="toSelect">
+        <option value="aru">Aru</option>
+        <option value="nahi">Nahi</option>
+      </select>
+    </label>
+    <textarea id="msgText" placeholder="Write a message..."></textarea>
+    <div class="actions">
+      <button id="sendMsg" class="btn">Send</button>
+    </div>
+    <div id="messagesList"></div>
+  </section>
+
+  <section class="card music-card">
+    <h2>Favourite Music</h2>
+    <p>Paste a YouTube link or direct mp3 URL and add to favourites.</p>
+    <input id="musicInput" placeholder="YouTube or direct mp3 URL"/>
+    <button id="addMusic" class="btn">Add to Favourites</button>
+    <!-- hidden input for uploading local audio files via the Upload Music button -->
+    <input id="musicUpload" type="file" accept="audio/*" multiple style="display:none" />
+    <div id="musicList" class="music-list"></div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-text">i know u callin me crazy</div>
+  <div class="footer-buttons">
+    <!-- Replace the phone number and profile links with your real ones -->
+    <a class="footer-btn call" href="tel:+256709339723" title="Call me">sa u miss me</a>
+    <a class="footer-btn whatsapp" href="https://wa.me/256709339723?text=Hey" target="_blank" rel="noopener noreferrer" title="WhatsApp chat">wonna text me</a>
+    <a class="footer-btn insta" href="https://instagram.com/" target="_blank" rel="noopener noreferrer" title="Instagram reel">reel</a>
+  </div>
+</footer>
+
+<!-- Nahi note modal -->
+<div id="nahiModal" class="modal hidden">
+  <div class="book" style="max-width:600px;">
+    <button id="closeNahi" class="btn small">Close</button>
+    <h3>Add note as Nahi</h3>
+    <label>Title: <input id="nahiTitle" /></label>
+    <label>Note: <textarea id="nahiContent"></textarea></label>
+    <div class="actions"><button id="saveNahiNote" class="btn">Save Note</button></div>
+  </div>
+</div>
+
+<!-- Aru note modal -->
+<div id="aruModal" class="modal hidden">
+  <div class="book" style="max-width:600px;">
+    <button id="closeAru" class="btn small">Close</button>
+    <h3>Add note as Aru</h3>
+    <label>Title: <input id="aruTitle" /></label>
+    <label>Note: <textarea id="aruContent"></textarea></label>
+    <div class="actions"><button id="saveAruNote" class="btn">Save Note</button></div>
+  </div>
+</div>
+
+<!-- Music upload choice modal -->
+<div id="musicChoiceModal" class="modal hidden">
+  <div class="book" style="max-width:520px;">
+    <button id="closeMusicChoice" class="btn small">Close</button>
+    <h3>Upload Music</h3>
+    <p>Choose how you'd like to add music:</p>
+    <div style="display:flex;gap:8px;margin-bottom:12px;">
+      <button id="musicFileBtn" class="btn">Upload File</button>
+      <button id="musicLinkBtn" class="btn muted">Add Link</button>
+    </div>
+    <div id="musicLinkArea" style="display:none;">
+      <input id="musicLinkInput" placeholder="Paste mp3 URL or YouTube link" />
+      <div style="margin-top:8px;"><button id="addMusicLink" class="btn">Add Link</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- Book modal for reading entries -->
+<div id="bookModal" class="modal hidden">
+  <div class="book">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button id="closeBook" class="btn small">Close</button>
+      <div>
+        <button id="prevPage" class="btn small muted">Prev</button>
+        <button id="nextPage" class="btn small">Next</button>
+      </div>
+    </div>
+    <div id="bookPages" class="book-pages"></div>
+  </div>
+</div>
+
+<!-- Image viewer modal -->
+<div id="imageModal" class="modal hidden">
+  <div class="book" style="max-width:900px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <button id="closeImage" class="btn small">Close</button>
+    </div>
+    <div style="padding:12px;text-align:center;">
+        <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+          <button id="imagePrev" class="btn small muted">◀</button>
+          <img id="imageModalImg" src="" alt="" style="max-width:80%;height:auto;border-radius:8px;" />
+          <button id="imageNext" class="btn small">▶</button>
+        </div>
+        <div id="imageCaption" style="margin-top:8px;color:#444;font-size:14px"></div>
+    </div>
+  </div>
+</div>
+
+<script src="home.js"></script>
+</body>
+</html>

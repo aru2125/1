@@ -1,0 +1,120 @@
+/* styles.css */
+:root{
+  --black:#0b0b0b;
+  --white:#f6efe6;
+  --red:#d64545;
+  --blue:#0a66ff;
+  --tan:#f6efe6;
+  --muted: #bcb6ad;
+  --glass: rgba(255,255,255,0.03);
+  --gap:18px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--black); color:var(--white); -webkit-font-smoothing:antialiased}
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:linear-gradient(90deg,#070707, #0f0f12);position:sticky;top:0;z-index:20}
+.topbar .brand{font-weight:700}
+.topbar nav a{color:var(--white); margin-right:12px; text-decoration:none}
+.topbar nav a.active{color:var(--blue)}
+.btn{background:var(--blue); color:white; border:0; padding:8px 12px; border-radius:8px; cursor:pointer}
+.btn.small{padding:6px 8px;font-size:13px}
+.btn.muted{background:transparent;border:1px solid rgba(255,255,255,0.06)}
+
+.container{max-width:1100px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:1fr 360px;gap:var(--gap)}
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:16px;border-radius:12px; box-shadow: 0 8px 30px rgba(0,0,0,0.6)}
+.gallery{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px;padding-right:6px}
+.gallery img{width:48%;height:auto;max-height:240px;object-fit:cover;border-radius:8px;border:2px solid rgba(255,255,255,0.03);aspect-ratio:1/1}
+
+/* wrapper so we can position delete button */
+.gallery-item{position:relative;display:inline-block}
+.gallery-del{position:absolute;right:8px;top:8px;background:rgba(0,0,0,0.28);color:#fff;border:0;padding:0;width:22px;height:22px;font-size:12px;line-height:22px;border-radius:999px;cursor:pointer;opacity:0.45;transform:scale(0.98);transition:opacity .14s ease,transform .12s ease,box-shadow .12s ease;box-shadow:0 4px 10px rgba(0,0,0,0.18)}
+.gallery-item:hover .gallery-del, .gallery-del:focus{opacity:1;transform:scale(1.05);box-shadow:0 10px 20px rgba(0,0,0,0.28)}
+.gallery-del:active{transform:scale(0.98);opacity:0.95}
+
+.gallery-controls{display:flex;gap:8px;margin-top:8px}
+.gallery-controls button{padding:6px 10px}
+
+/* clickable gallery thumbnail */
+.gallery-img{cursor:pointer;transition:transform .12s ease}
+.gallery-img:active{transform:scale(.99)}
+
+/* image modal adjustments */
+#imageModal .book{background:#fff;padding:10px}
+#imageModal img{border-radius:8px}
+.music-list{display:flex;flex-direction:column;gap:10px;margin-top:12px;overflow-y:auto;height:260px;scroll-snap-type:y mandatory;padding-right:6px}
+.music-list{scroll-behavior:smooth}
+.music-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:12px;border-radius:8px;background:rgba(255,255,255,0.02);margin-bottom:8px;min-height:120px;scroll-snap-align:center}
+.music-item button{padding:6px 8px;border-radius:8px}
+.music-item audio{width:100%}
+.messages-card textarea{width:100%;min-height:80px;margin-top:8px;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--white)}
+
+.footer{text-align:center;padding:20px;color:var(--muted)}
+
+/* Footer buttons */
+.footer{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px;color:var(--muted)}
+.footer-buttons{display:flex;gap:12px;align-items:center}
+.footer-btn{display:inline-block;padding:10px 14px;border-radius:999px;color:#fff;text-decoration:none;font-weight:700;letter-spacing:0.2px;transition:transform .18s ease,box-shadow .18s ease,opacity .12s;box-shadow:0 6px 18px rgba(0,0,0,0.35)}
+.footer-btn:hover{transform:translateY(-4px) scale(1.03);opacity:1}
+.footer-btn:active{transform:translateY(-2px) scale(.99)}
+.footer-btn.call{background:linear-gradient(90deg,#ff6b6b,#ff8e53)}
+.footer-btn.whatsapp{background:linear-gradient(90deg,#25D366,#128C7E)}
+.footer-btn.insta{background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+
+@keyframes pulse {
+  0%{box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+  50%{box-shadow:0 18px 36px rgba(0,0,0,0.35)}
+  100%{box-shadow:0 6px 18px rgba(0,0,0,0.25)}
+}
+.footer-btn:hover{animation:pulse 0.9s ease-in-out}
+
+@media (max-width:900px){
+  .footer-buttons{flex-direction:column;width:100%;gap:10px}
+  .footer-btn{width:100%;text-align:center}
+}
+
+/* Diary layout */
+.diary-container{grid-template-columns:300px 1fr;gap:20px;align-items:start}
+.sidebar{background:transparent;padding:12px}
+.entries{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+.entry-item{padding:8px;border-radius:8px;background:rgba(255,255,255,0.02);cursor:pointer}
+.editor input, .editor textarea, .card input{width:100%;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--white);margin-top:6px}
+.editor textarea{min-height:220px;resize:vertical}
+
+/* Book modal */
+.modal{position:fixed;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:60}
+.book{width:90%;max-width:900px;background:linear-gradient(180deg,#fff,#f6efe6);color:#222;padding:20px;border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.book-pages{display:flex;gap:12px;overflow:auto;padding:12px}
+
+.book-pages{scroll-behavior:smooth}
+.hidden{display:none !important}
+.page{min-width:320px;background:#fff;border-radius:6px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.page h3{margin:0 0 8px 0}
+.page p{white-space:pre-wrap}
+
+/* Responsive */
+@media (max-width:900px){
+  .container{grid-template-columns:1fr; padding:0 12px}
+  .gallery img{width:100%;max-height:160px}
+  .diary-container{grid-template-columns:1fr}
+  .book{width:96%}
+}
+
+/* Image modal: make image fullscreen-friendly and pop to front */
+#imageModal .book{background:transparent;box-shadow:none;padding:8px;max-width:95vw}
+#imageModal {align-items:center;justify-content:center}
+#imageModal img#imageModalImg{max-width:95vw;max-height:85vh;height:auto;border-radius:10px;display:block;transform:scale(0.98);transition:transform .18s ease,opacity .18s ease}
+#imageModal:not(.hidden) img#imageModalImg{transform:scale(1);opacity:1}
+
+/* Improve tap target and spacing for gallery thumbnails on mobile */
+.gallery img{touch-action:manipulation}
+@media (max-width:600px){
+  .gallery{gap:10px}
+  .gallery img{width:100%;max-height:60vh;border-radius:10px}
+}
+
+/* Make modal close button more visible on mobile */
+#imageModal .btn.small{background:rgba(0,0,0,0.6);color:#fff}
+.lock-screen{height:100vh;display:flex;align-items:center;justify-content:center}
+.lock-card{background:linear-gradient(180deg,#111,#0d0d12);padding:28px;border-radius:12px;text-align:center;width:320px}
+.lock-card input{width:100%;padding:8px;border-radius:8px;border:0;background:rgba(255,255,255,0.03);color:var(--white);margin-top:12px}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
